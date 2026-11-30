@@ -3,6 +3,7 @@
 import React from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { EstimateSeoContent } from '@/components/SeoContent';
 import FloatingWhatsAppButton from '@/components/FloatingWhatsAppButton';
 import PageHeader from '@/components/PageHeader';
 import QuotationBuilder from '@/components/QuotationBuilder';
@@ -21,6 +22,8 @@ export default function EstimatePage() {
       />
 
       <QuotationBuilder />
+
+      <EstimateSeoContent />
 
       <Footer />
       <FloatingWhatsAppButton />

@@ -7,6 +7,7 @@ import PreloaderLogo from '@/components/PreloaderLogo';
 import Navbar from '@/components/Navbar';
 import Hero3DShowcase from '@/components/Hero3DShowcase';
 import Footer from '@/components/Footer';
+import { HomeSeoContent } from '@/components/SeoContent';
 import FloatingWhatsAppButton from '@/components/FloatingWhatsAppButton';
 import {
   Globe,
@@ -291,6 +292,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomeSeoContent />
 
       {/* Footer */}
       <Footer />

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { ProjectsSeoContent } from '@/components/SeoContent';
 import FloatingWhatsAppButton from '@/components/FloatingWhatsAppButton';
 import PageHeader from '@/components/PageHeader';
 import { INITIAL_PROJECTS, type SeedProjectItem } from '@/lib/seedData';
@@ -342,6 +343,8 @@ export default function ProjectsPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <ProjectsSeoContent />
 
       <Footer />
       <FloatingWhatsAppButton />

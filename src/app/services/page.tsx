@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { ServicesSeoContent } from '@/components/SeoContent';
 import FloatingWhatsAppButton from '@/components/FloatingWhatsAppButton';
 import PageHeader from '@/components/PageHeader';
 import { INITIAL_SERVICES } from '@/lib/seedData';
@@ -222,6 +223,8 @@ export default function ServicesPage() {
           </Link>
         </div>
       </section>
+
+      <ServicesSeoContent />
 
       <Footer />
       <FloatingWhatsAppButton />
