@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'How We Work | 3-Phase Delivery Framework & SLA',
@@ -14,12 +15,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/process',
   },
-  openGraph: {
-    title: 'Execution Framework & Predictable Delivery | Zora Solutions',
-    description:
-      'Rigid 3-phase delivery process with structured client reviews, live staging demos, and fixed SLA commitments.',
-    url: 'https://solutions.zoragroup.lk/process',
-  },
+  openGraph: pageOpenGraph(
+    '/process',
+    'Execution Framework & Predictable Delivery | Zora Solutions',
+    'Rigid 3-phase delivery process with structured client reviews, live staging demos, and fixed SLA commitments.'
+  ),
 };
 
 export default function ProcessLayout({ children }: { children: React.ReactNode }) {

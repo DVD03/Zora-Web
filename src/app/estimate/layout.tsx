@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Real-Time Project Cost Calculator & Instant PDF Quotation',
@@ -14,12 +15,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/estimate',
   },
-  openGraph: {
-    title: 'Interactive Project Price Calculator | Zora Solutions',
-    description:
-      'Real-time cost calculator for web development, e-commerce, and software in Sri Lanka with instant PDF download.',
-    url: 'https://solutions.zoragroup.lk/estimate',
-  },
+  openGraph: pageOpenGraph(
+    '/estimate',
+    'Interactive Project Price Calculator | Zora Solutions',
+    'Real-time cost calculator for web development, e-commerce, and software in Sri Lanka with instant PDF download.'
+  ),
 };
 
 export default function EstimateLayout({ children }: { children: React.ReactNode }) {

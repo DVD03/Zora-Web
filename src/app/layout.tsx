@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
 import { ThemeProvider } from '@/components/ThemeProvider';
-
-const SITE_URL = 'https://solutions.zoragroup.lk';
+import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -58,24 +57,6 @@ export const metadata: Metadata = {
     title: 'Zora Solutions | Software & Digital Engineering Agency',
     description:
       'Turn Your Ideas into Digital Reality. Enterprise web applications, bespoke software, e-commerce platforms, and marketing in Sri Lanka.',
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        secureUrl: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: 'Zora Solutions — Software Engineering Agency',
-        type: 'image/png',
-      },
-      {
-        url: `${SITE_URL}/assets/logo.png`,
-        secureUrl: `${SITE_URL}/assets/logo.png`,
-        width: 840,
-        height: 840,
-        alt: 'Zora Solutions Emblem',
-        type: 'image/png',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -99,9 +80,6 @@ export const metadata: Metadata = {
   icons: {
     icon: '/assets/logo.png',
     apple: '/assets/logo.png',
-  },
-  verification: {
-    google: 'googlea60e38811e5896d7',
   },
   category: 'technology',
 };
@@ -142,6 +120,23 @@ const jsonLdData = {
         name: 'Panduka Wijekoon',
         jobTitle: 'Founder & Technical Director',
       },
+      areaServed: { '@type': 'Country', name: 'Sri Lanka' },
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          telephone: '+94777321165',
+          contactType: 'customer service',
+          areaServed: 'LK',
+          availableLanguage: ['English', 'Sinhala'],
+        },
+        {
+          '@type': 'ContactPoint',
+          telephone: '+94777498608',
+          contactType: 'sales',
+          areaServed: 'LK',
+          availableLanguage: ['English', 'Sinhala'],
+        },
+      ],
       priceRange: 'LKR 10,000 - 500,000+',
       sameAs: ['https://wa.me/94777321165'],
       knowsAbout: [
@@ -227,14 +222,6 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* Social Share & WhatsApp Preview OpenGraph tags */}
-        <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
-        <meta property="og:image:secure_url" content={`${SITE_URL}/og-image.png`} />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Zora Solutions Logo & Branding" />
-
         {/* Google & Search Engine Knowledge Graph Schema.org JSON-LD */}
         <script
           type="application/ld+json"

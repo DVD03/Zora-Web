@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Specialized Engineering Services | Web, Mobile & Software',
@@ -16,12 +17,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/services',
   },
-  openGraph: {
-    title: 'Specialized Engineering Services | Zora Solutions',
-    description:
-      'Custom Web Applications, Scalable E-Commerce Storefronts, Enterprise Software, and Performance Marketing.',
-    url: 'https://solutions.zoragroup.lk/services',
-  },
+  openGraph: pageOpenGraph(
+    '/services',
+    'Specialized Engineering Services | Zora Solutions',
+    'Custom Web Applications, Scalable E-Commerce Storefronts, Enterprise Software, and Performance Marketing.'
+  ),
 };
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {

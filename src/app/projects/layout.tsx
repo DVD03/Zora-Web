@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Production Portfolio & Client Case Studies',
@@ -15,12 +16,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/projects',
   },
-  openGraph: {
-    title: 'Production Portfolio & Case Studies | Zora Solutions',
-    description:
-      'Verified production systems, enterprise software, and e-commerce platforms engineered by Zora Solutions.',
-    url: 'https://solutions.zoragroup.lk/projects',
-  },
+  openGraph: pageOpenGraph(
+    '/projects',
+    'Production Portfolio & Case Studies | Zora Solutions',
+    'Verified production systems, enterprise software, and e-commerce platforms engineered by Zora Solutions.'
+  ),
 };
 
 export default function ProjectsLayout({ children }: { children: React.ReactNode }) {
